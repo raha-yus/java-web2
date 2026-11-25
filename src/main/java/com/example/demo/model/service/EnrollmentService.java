@@ -7,7 +7,10 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.context.ApplicationEventPublisher;
 
+import com.example.demo.model.dto.SeatMessage;
+import com.example.demo.model.dto.Notification;
 import com.example.demo.model.domain.Enrollment;
 import com.example.demo.model.domain.Member;
 import com.example.demo.model.domain.Post;
@@ -25,6 +28,9 @@ public class EnrollmentService {
 
     @Autowired
     private MemberRepository memberRepository;
+
+    @Autowired
+    private ApplicationEventPublisher eventPublisher;
 
     // 내 신청 내역
     public List<Enrollment> findMine(String username) {
@@ -61,8 +67,22 @@ public class EnrollmentService {
 
             post.setAppliedCount(post.getAppliedCount() + 1);
             postRepository.save(post);                 // ② UPDATE 신청 인원 + 1 (남은 자리 - 1)
-        }
+            // [12주차] 단계 3 : 이벤트 발행
+            eventPublisher.publishEvent(SeatMessage.from(post));
+            
+            String writer = post.getAuthor().getUsername();
 
+            if (!writer.equals(username)) {
+                eventPublisher.publishEvent(new Notification(
+                        writer,
+                        member.getName() + "님이 '" + post.getTitle()
+                                + "' 에 신청했습니다. ("
+                                + post.getAppliedCount() + "/"
+                                + post.getCapacity() + ")",
+                        post.getId()
+                ));
+            }
+        }
         return postIds.size();
     }
 }
