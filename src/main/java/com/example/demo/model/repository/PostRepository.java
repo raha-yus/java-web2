@@ -6,6 +6,9 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+import java.util.Optional;
+import org.springframework.data.jpa.repository.Lock;
+import jakarta.persistence.LockModeType;
 
 import com.example.demo.model.domain.Post;
 import com.example.demo.model.domain.Member;
@@ -16,4 +19,9 @@ public interface PostRepository extends JpaRepository<Post, Long> {
     // [10주차] 단계 2 : 제목 또는 내용에 검색어가 들어간 글 (JPQL)
     @Query("SELECT p FROM Post p WHERE p.title LIKE %:keyword% OR p.content LIKE %:keyword%")
     Page<Post> search(@Param("keyword") String keyword, Pageable pageable);
+
+    // [13주차] 단계 3 : 비관적 잠금
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("SELECT p FROM Post p WHERE p.id = :id")
+    Optional<Post> findByIdForUpdate(@Param("id") Long id);
 }

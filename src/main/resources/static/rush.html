@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>동시 신청 실험 - First Portfolio</title>
+
+        <!-- [13주차 제공] 동시 신청 실험 : 여러 회원이 "같은 순간" 신청 API 를 부른다 (주소 : /rush.html, 로그인 필요) -->
+        <link href="/css/bootstrap.min.css" rel="stylesheet">
+        <link href="/css/bootstrap-icons.css" rel="stylesheet">
+        <link href="/css/templatemo-first-portfolio-style.css" rel="stylesheet">
+        <link href="/css/board.css" rel="stylesheet">
+        <style>
+            /* 템플릿 CSS 가 체크박스 · 라디오를 큰 상자로 바꾸므로, 이 화면에서는 브라우저 기본 모양으로 */
+            #rush-form .form-check { display: flex; align-items: center; gap: .4rem; padding-left: 0; margin: 0 1.2rem .3rem 0; }
+            #rush-form .form-check-inline { display: inline-flex; width: auto; margin-bottom: .3rem; }
+            #rush-form .form-check-input { appearance: auto; -webkit-appearance: auto; position: static; float: none; width: 1.1em; height: 1.1em;
+                                           margin: 0; padding: 0; border: none; background: none; box-shadow: none; }
+            #rush-form .form-check-label { position: static; transform: none; }
+            #result td, #result th { white-space: nowrap; }
+        </style>
+    </head>
+
+    <body>
+        <header class="board-header">
+            <div class="container">
+                <a href="/board" class="small"><i class="bi-arrow-left me-1"></i>게시판으로</a>
+                <h1 class="mt-1"><i class="bi-lightning-charge me-2"></i>동시 신청 실험</h1>
+            </div>
+        </header>
+
+        <main class="board-body">
+            <div class="container">
+                <form id="rush-form" class="card p-4 mb-4">
+                    <div class="row g-3 align-items-end">
+                        <div class="col-md-3">
+                            <label class="form-label" for="postIds">모집글 번호</label>
+                            <input id="postIds" class="form-control" placeholder="예) 214 또는 214,215" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label d-block">누가</label>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="mode" id="mode-many" value="many" checked>
+                                <label class="form-check-label" for="mode-many">서로 다른 회원 (user01 ~)</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="mode" id="mode-one" value="one">
+                                <label class="form-check-label" for="mode-one">user01 혼자 여러 번</label>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label" for="count">요청 수 (1~30)</label>
+                            <input id="count" type="number" class="form-control" min="1" max="30" value="30">
+                        </div>
+                        <div class="col-md-3">
+                            <button id="rush-btn" class="btn btn-danger w-100"><i class="bi-lightning-charge me-1"></i>동시에 보내기</button>
+                        </div>
+                    </div>
+                    <div class="form-check mt-3">
+                        <input class="form-check-input" type="checkbox" id="reverse">
+                        <label class="form-check-label" for="reverse">짝수 번째 회원은 모집글 순서를 거꾸로 (예 : 214,215 → 215,214)</label>
+                    </div>
+                    <p class="text-muted small mt-2 mb-0">
+                        요청마다 <code>POST /api/enrollments?postIds=번호</code> 를 Basic 인증(아이디 · 비밀번호 1234)으로 보낸다.
+                        테스트 회원 user01 ~ user30 은 <code>13주차_동시성테스트.sql</code> 이 만든다.
+                    </p>
+                </form>
+
+                <div id="summary" class="row g-3 mb-3" hidden>
+                    <div class="col-6 col-md-3"><div class="card p-3 text-center"><small class="text-muted">성공 (200)</small><strong id="s-200" class="fs-3 text-success">0</strong></div></div>
+                    <div class="col-6 col-md-3"><div class="card p-3 text-center"><small class="text-muted">거절 (409)</small><strong id="s-409" class="fs-3 text-primary">0</strong></div></div>
+                    <div class="col-6 col-md-3"><div class="card p-3 text-center"><small class="text-muted">서버 오류 (500)</small><strong id="s-500" class="fs-3 text-danger">0</strong></div></div>
+                    <div class="col-6 col-md-3"><div class="card p-3 text-center"><small class="text-muted">걸린 시간</small><strong id="s-time" class="fs-3">0</strong></div></div>
+                </div>
+
+                <table id="result" class="table table-sm align-middle" hidden>
+                    <thead><tr><th>도착</th><th>보낸 순서</th><th>아이디</th><th>모집글</th><th>결과</th><th>메시지</th><th class="text-end">ms</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+                <p id="next" class="text-muted small" hidden>
+                    <i class="bi-database me-1"></i>진짜 결과는 DB 에서 : <code>13주차_동시성테스트.sql</code> 의 ③ 확인 쿼리 (정원 · 신청인원 · 실제신청 · 중복)
+                </p>
+            </div>
+        </main>
+
+        <script src="/js/rush.js"></script>
+    </body>
+</html>
