@@ -12,11 +12,29 @@ Spring Boot로 웹 애플리케이션을 만들며 주차별 수업 코드와 �
 
 ## 주차별 학습 기록
 
-### 2주차
+### 2주차 — 개발 환경 설정, Spring Boot 실행, URL 매핑
 
-- **실습 내용:** 현재 저장소의 커밋과 파일에서 2주차 수업 코드를 확인하지 못했습니다.
-- **연습 문제:** 저장소에 자료가 없어 확인할 수 없습니다.
-- **연습문제 해결 중 겪은 문제와 해결 방법:** 확인 가능한 2주차 연습문제 코드가 없습니다.
+- **실습 내용:** VS Code에 Java 및 Spring Boot 확장을 설치하고 Spring Initializr로 Maven 기반 Spring Boot 프로젝트를 생성했습니다. JAR 패키징과 Java 25를 선택하고, 프로젝트 구조와 pom.xml 의존성 설정을 살펴본 뒤 Spring Boot 앱을 내장 Tomcat의 8080 포트로 실행했습니다. 이후 Thymeleaf 템플릿과 MVC 컨트롤러를 연결해 URL에 따라 화면을 반환하고, Model에 담은 값을 화면에 출력했습니다. 마지막으로 README를 작성하고 GitHub에 commit/push하는 흐름도 다뤘습니다.
+- **주요 파일**
+
+  **추가한 파일**
+
+  | 파일 이름 | 구현 내용 |
+  |---|---|
+  | DemoController.java | @Controller와 @GetMapping으로 /hello 및 /hello2 요청을 처리 |
+  | hello2.html | Thymeleaf로 컨트롤러가 전달한 다섯 속성을 출력 |
+  | DemoApplication.java | Spring Initializr가 만든 애플리케이션 실행 진입점 |
+
+  **수정한 파일**
+
+  | 파일 이름 | 변경 내용 |
+  |---|---|
+  | index.html | 기본 화면을 만들고 두 번째 Hello 페이지로 가는 /hello2 링크 추가 |
+  | DemoController.java | /hello2 매핑에서 data1~data5를 Model에 담아 hello2 뷰로 전달 |
+  | pom.xml | 프로젝트 의존성을 설정. DB 미설정 상태에서 실행할 때는 자료 안내에 따라 JPA 의존성을 임시로 비활성화하고, DB 연동 실습에서는 다시 활성화 |
+
+- **연습 문제:** 기존 Hello 링크를 두 번째 Hello 페이지로 연결하고, URL 매핑을 /hello2로 통일합니다. 컨트롤러에 hello2 메서드를 추가해 Model에 다섯 속성을 담고, hello2.html에서 속성 다섯 개를 모두 출력합니다.
+- **연습문제 해결 중 겪은 문제와 해결 방법:** 링크를 /hello.html로 지정했을 때 템플릿 파일로 연결되지 않아 404가 발생했습니다. templates 안의 HTML은 정적 파일 URL로 직접 접근하는 대신 컨트롤러를 거쳐야 하므로, 링크를 /hello2로 바꾸고 DemoController에 @GetMapping("/hello2")를 추가했습니다. 메서드에서 뷰 이름 hello2를 반환하고 Model의 data1~data5를 채운 다음, hello2.html에서 각 값을 th:text로 출력해 화면과 매핑을 연결했습니다.
 
 ### 3주차 — 정적 웹 페이지와 포트폴리오 화면
 
