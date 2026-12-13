@@ -16,6 +16,11 @@ public class DemoController {
     @Autowired // 서비스 객체 주입
     private TestService testService;
 
+    @GetMapping("/") // 메인 포트폴리오 화면
+    public String index() {
+        return "index"; // templates/index.html
+    }
+
     @GetMapping("/hello") // 전송 방식 GET
     public String hello(Model model) {
         model.addAttribute("data", " 반갑습니다."); // model 설정
