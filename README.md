@@ -32,7 +32,9 @@ Spring Boot로 웹 애플리케이션을 만들며 주차별 수업 코드와 �
   - **추가:** src/main/resources/static/css/bootstrap-icons.css, bootstrap.min.css, magnific-popup.css, templatemo-first-portfolio-style.css
   - **추가:** src/main/resources/static/js/bootstrap.min.js, click-scroll.js, custom.js, jquery.magnific-popup.min.js, jquery.min.js, jquery.sticky.js, magnific-popup-options.js
   - **추가:** src/main/resources/static/fonts/bootstrap-icons.woff, bootstrap-icons.woff2
-  - **추가:** src/main/resources/static/images/ 아래 프로필·배경·프로젝트 이미지와 clients/의 SVG 로고 5개
+  - **추가 이미지:** src/main/resources/static/images/aerial-view-man-using-computer-laptop-wooden-table.jpg, couple-working-from-home-together-sofa.jpg, handshake-man-woman-after-signing-business-contract-closeup.jpg, happy-bearded-young-man.jpg, portrait-happy-excited-man-holding-laptop-computer.png, profile.png, white-desk-work-study-aesthetics.jpg
+  - **추가 이미지:** src/main/resources/static/images/projects/nikhil-KO4io-eCAXA-unsplash.jpg, the-5th-IQYR7N67dhM-unsplash.jpg, true-agency-9Bjog5FZ-oc-unsplash.jpg
+  - **추가 로고:** src/main/resources/static/images/clients/cachet.svg, guitar-center.svg, profil-rejser.svg, shopify.svg, tokico.svg
   - **추가:** src/main/resources/templates/index copy.html
   - **수정:** src/main/resources/templates/index.html — Thymeleaf가 메인 화면을 렌더링하도록 정리
   - **수정:** pom.xml — 웹 화면 구현에 필요한 의존성 반영
@@ -108,7 +110,7 @@ Spring Boot로 웹 애플리케이션을 만들며 주차별 수업 코드와 �
   - **추가:** src/main/java/com/example/demo/model/dto/PostForm.java — 게시글 입력 폼
   - **추가:** src/main/java/com/example/demo/model/repository/PostRepository.java — 게시글 조회·저장
   - **추가:** src/main/java/com/example/demo/model/service/PostService.java — 게시글 등록·수정·삭제와 작성자 검사
-  - **추가:** src/main/resources/templates/board/list.html, detail.html, form.html
+  - **추가:** src/main/resources/templates/board/list.html, detail.html, form.html, admin/members-api.html
   - **추가:** src/main/resources/static/css/board.css, templates/error/404.html
   - **수정:** src/main/java/com/example/demo/config/SecurityConfig.java, templates/admin/members.html
 - **연습 문제:** 로그인 사용자가 글을 작성하고 본인의 글만 수정·삭제하게 합니다. 상세 페이지 조회수를 올리고, 관리자는 다른 사람의 글도 관리할 수 있게 합니다.
@@ -142,7 +144,8 @@ Spring Boot로 웹 애플리케이션을 만들며 주차별 수업 코드와 �
   - **추가:** src/main/java/com/example/demo/model/service/EnrollmentService.java — 신청·정원·중복 여부 처리
   - **추가:** src/main/java/com/example/demo/model/service/FileStore.java — 파일명 생성·저장·삭제
   - **추가:** src/main/resources/templates/cart.html, templates/error/413.html
-  - **추가:** src/main/resources/static/images/테스트이미지/ 아래 포스터 및 3MB·7MB 크기 테스트 파일
+  - **추가 이미지:** src/main/resources/static/images/테스트이미지/가짜이미지.png, 큰사진_3MB.jpg, 큰사진_7MB.jpg, 포스터_AI특강.png, 포스터_면접스터디.png, 포스터_스프링스터디.png
+  - **추가 업로드 예시:** uploads/421b17d8-e51b-4e47-9156-5eaeab18e8a6.png, uploads/ab8a08ba-5130-480b-9ff6-c32ca34a6bc2.png
   - **수정:** src/main/java/com/example/demo/model/domain/Post.java, model/dto/PostForm.java, model/service/PostService.java
   - **수정:** src/main/java/com/example/demo/config/SecurityConfig.java, src/main/resources/application.properties, static/css/board.css
   - **수정:** src/main/resources/templates/board/form.html, detail.html, list.html
