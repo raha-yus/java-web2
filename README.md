@@ -315,7 +315,7 @@ Spring Boot로 웹 애플리케이션을 만들며 주차별 수업 코드와 �
 - **연습 문제:** 30개 테스트 계정으로 D·E 모집글의 정원 경쟁과 F·G 모집글의 동시·역순 신청을 실험한다. SQL ③에서 정원, applied_count, 실제 신청 수와 중복 수를 확인한다.
 - **연습문제 해결 중 겪은 문제와 해결 방법:** 동시에 정원을 확인하면 같은 잔여석에 여러 요청이 신청해 정원을 넘길 수 있다. EnrollmentService는 트랜잭션 안에서 비관적 잠금 조회 후 중복·정원을 검사한다. F·G처럼 여러 모집글을 한 요청에서 잠글 때는 TreeSet으로 ID 순서를 통일해 교착을 막는다. PDF에 제시된 실험 결과는 순서가 섞인 30건 중 7~13건 서버 오류, 정렬 후 30건 성공·서버 오류 0건이다. SQL ③에서 F·G의 신청 인원과 실제 신청 수가 각각 30인지 확인한다.
 
-- **연습문제 오류 점검:** 404·405는 API 주소 /api/enrollments와 POST 메서드를 확인한다. 401은 SQL ① 테스트 회원 생성 여부를 확인한다. 정원 마감이 500으로 보이면 IllegalStateException을 409로 바꾸는 예외 처리를 확인한다. 잠금이 적용되지 않으면 @Transactional과 findByIdForUpdate 사용을 확인한다. UNIQUE 제약이 만들어지지 않으면 SQL ④로 초기화하고 재시작한 뒤 SQL ⑤로 인덱스를 확인한다.
+- **연습문제 오류 점검:** 404·405는 API 주소 /api/enrollments와 POST 메서드를 확인한다. 401은 SQL ① 테스트 회원 생성 여부를 확인한다. 정원 마감이 500으로 보이면 IllegalStateException을 409로 바꾸는 예외 처리를 확인한다. 잠금이 적용되지 않으면 @Transactional과 findByIdForUpdate 사용을 확인하고, @Query의 :id와 @Param("id") 이름을 맞춘다. 중복 신청이 500으로 나타나면 DataIntegrityViolationException을 신청 충돌 409로 바꾸는 예외 처리를 확인한다. UNIQUE 제약이 만들어지지 않으면 SQL ④로 초기화하고 재시작한 뒤 SQL ⑤로 인덱스를 확인한다.
 
   **후속 보완 파일**
 
