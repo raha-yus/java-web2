@@ -63,8 +63,16 @@ Spring Boot로 웹 애플리케이션을 만들며 주차별 수업 코드와 �
   | `index.html` | Thymeleaf 메인 화면 구성 |
   | `pom.xml` | 웹 화면 구현 의존성 반영 |
 
+  **후속 보완 파일**
+
+  | 파일 이름 | 보완 내용 |
+  |---|---|
+  | `detailed_ai.html` | AI 프로젝트 상세 설명 페이지 |
+  | `detailed_game.html` | 게임 프로젝트 상세 설명 페이지 |
+  | `detailed_security.html` | 보안 프로젝트 상세 설명 페이지 |
+
 - **연습 문제:** index.html의 네 프로젝트 카드를 눌러 각각의 설명 페이지로 이동한다. 웹 개발은 detailed_web.html, AI는 detailed_ai.html, 보안은 detailed_security.html, 게임은 detailed_game.html로 연결한다.
-- **연습문제 해결 방법:** 화면에서 정적 리소스를 찾지 못하는 문제가 생기면 파일의 실제 위치와 HTML의 참조 경로를 맞춘다. 상세 페이지가 열리지 않으면 index.html의 카드 링크와 실제 파일명을 대조한다. 상세 페이지는 public의 HTML 파일명으로 직접 연결한다. 후속 보완에서는 기존 3주차 detailed_web.html의 파일명을 정리하고 detailed_ai.html, detailed_game.html, detailed_security.html을 추가한다.
+- **연습문제 해결 방법:** 화면에서 정적 리소스를 찾지 못하는 문제가 생기면 파일의 실제 위치와 HTML의 참조 경로를 맞춘다. 상세 페이지가 열리지 않으면 index.html의 카드 링크와 실제 파일명을 대조한다. 상세 페이지는 public의 HTML 파일명으로 직접 연결한다. 후속 보완으로 기존 3주차 detailed_web.html의 파일명을 정리하고 상세 페이지 세 개를 추가한다.
 
 ### 4주차 — Spring MVC, 계층 분리, JPA 조회
 
