@@ -20,6 +20,11 @@ public interface PostRepository extends JpaRepository<Post, Long> {
     @Query("SELECT p FROM Post p WHERE p.title LIKE %:keyword% OR p.content LIKE %:keyword%")
     Page<Post> search(@Param("keyword") String keyword, Pageable pageable);
 
+    @Query("SELECT p FROM Post p WHERE p.author.name LIKE %:name%")
+    Page<Post> searchByWriter(@Param("name") String name, Pageable pageable);
+
+    Page<Post> findByAuthor_Username(String username, Pageable pageable);
+
     // [13주차] 단계 3 : 비관적 잠금
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("SELECT p FROM Post p WHERE p.id = :id")

@@ -41,6 +41,7 @@ public class MemberController {
             memberService.signup(memberForm);
         } catch (IllegalArgumentException e) { // 중복 아이디 등
             model.addAttribute("error", e.getMessage()); // ${error}
+            model.addAttribute("memberForm", memberForm);
             return "signup"; // 입력값 유지한 채 다시 가입 화면
         }
 

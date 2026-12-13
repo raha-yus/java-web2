@@ -3,12 +3,16 @@ package com.example.demo.model.service;
 import java.time.LocalDateTime;
 import java.util.Collection;
 import java.util.List;
+import java.util.TreeSet;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
+import org.springframework.security.access.AccessDeniedException;
 
 import com.example.demo.model.dto.SeatMessage;
 import com.example.demo.model.dto.Notification;
@@ -48,7 +52,8 @@ public class EnrollmentService {
         Member member = memberRepository.findByUsername(username)
                 .orElseThrow(() -> new IllegalStateException("회원이 존재하지 않습니다."));
 
-        for (Long postId : postIds) {
+        TreeSet<Long> orderedPostIds = new TreeSet<>(postIds);
+        for (Long postId : orderedPostIds) {
             Post post = postRepository.findByIdForUpdate(postId)
                 .orElseThrow(() -> new IllegalStateException("삭제된 모집글이 바구니에 있습니다."));
 
@@ -93,6 +98,36 @@ public class EnrollmentService {
                 ));
             }
         }
-        return postIds.size();
+        return orderedPostIds.size();
+    }
+
+    @Transactional
+    public void cancel(Long enrollmentId, String username) {
+        Enrollment enrollment = enrollmentRepository.findById(enrollmentId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "신청 내역이 존재하지 않습니다."));
+
+        if (!enrollment.getMember().getUsername().equals(username)) {
+            throw new AccessDeniedException("본인의 신청만 취소할 수 있습니다.");
+        }
+
+        Post post = postRepository.findByIdForUpdate(enrollment.getPost().getId())
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "모집글이 존재하지 않습니다."));
+
+        post.setAppliedCount(Math.max(0, post.getAppliedCount() - 1));
+        enrollmentRepository.delete(enrollment);
+
+        eventPublisher.publishEvent(SeatMessage.from(post));
+
+        String writer = post.getAuthor().getUsername();
+        if (!writer.equals(username)) {
+            eventPublisher.publishEvent(new Notification(
+                    writer,
+                    enrollment.getMember().getName() + "님이 '" + post.getTitle()
+                            + "' 신청을 취소했습니다. ("
+                            + post.getAppliedCount() + "/" + post.getCapacity() + ")",
+                    post.getId()));
+        }
     }
 }

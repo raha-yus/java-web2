@@ -64,6 +64,14 @@ public class CartController {
         return "redirect:/cart";
     }
 
+    @PostMapping("/enrollments/{id}/cancel")
+    public String cancel(@PathVariable Long id, Principal principal,
+                         RedirectAttributes redirect) {
+        enrollmentService.cancel(id, principal.getName());
+        redirect.addFlashAttribute("message", "신청이 취소되었습니다.");
+        return "redirect:/cart";
+    }
+
     // 세션에서 바구니 꺼내기 (처음이면 빈 바구니를 만들어 넣는다)
     @SuppressWarnings("unchecked")
     private Set<Long> getCart(HttpSession session) {

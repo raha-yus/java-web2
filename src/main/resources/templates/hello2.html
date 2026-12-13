@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>두 번째 Hello 페이지</title>
+</head>
+<body>
+    <h1>두 번째 Hello 페이지</h1>
+    <ul>
+        <li th:text="${data1}">속성 1</li>
+        <li th:text="${data2}">속성 2</li>
+        <li th:text="${data3}">속성 3</li>
+        <li th:text="${data4}">속성 4</li>
+        <li th:text="${data5}">속성 5</li>
+    </ul>
+    <a th:href="@{/}">홈페이지 메인</a>
+</body>
+</html>

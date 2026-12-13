@@ -12,6 +12,7 @@ import com.example.demo.model.dto.MemberForm;
 import com.example.demo.model.repository.MemberRepository;
 import com.example.demo.model.repository.PostRepository;
 import com.example.demo.model.repository.CommentRepository;
+import com.example.demo.model.repository.EnrollmentRepository;
 
 import java.util.List;
 import java.util.Optional;
@@ -29,6 +30,9 @@ public class MemberService implements UserDetailsService { // 로그인을 위�
     @Autowired
     private CommentRepository commentRepository;
 
+    @Autowired
+    private EnrollmentRepository enrollmentRepository;
+
     @Autowired // SecurityConfig 에 등록한 BCryptPasswordEncoder 주입
     private PasswordEncoder passwordEncoder;
 
@@ -38,6 +42,10 @@ public class MemberService implements UserDetailsService { // 로그인을 위�
                 || form.getPassword() == null || form.getPassword().isBlank()
                 || form.getName() == null || form.getName().isBlank()) {
             throw new IllegalArgumentException("필수 값이 누락되었습니다.");
+        }
+
+        if (!form.getPassword().equals(form.getPasswordConfirm())) {
+            throw new IllegalArgumentException("비밀번호가 일치하지 않습니다.");
         }
 
         if (memberRepository.existsByUsername(form.getUsername())) {
@@ -79,11 +87,20 @@ public class MemberService implements UserDetailsService { // 로그인을 위�
         return memberRepository.findAll(Sort.by("id"));
     }
 
+    public List<Member> search(String keyword) {
+        if (keyword == null || keyword.isBlank()) {
+            return findAll();
+        }
+        String trimmed = keyword.trim();
+        return memberRepository.findByUsernameContainingOrNameContainingOrderByIdAsc(
+                trimmed, trimmed);
+    }
+
     public Optional<Member> findById(Long id) {
         return memberRepository.findById(id);
     }
 
-    private static final List<String> ROLES = List.of("USER", "ADMIN");
+    private static final List<String> ROLES = List.of("USER", "MANAGER", "ADMIN");
 
     @PreAuthorize("hasRole('ADMIN')")
     public Member changeRole(Long id, String role) {
@@ -94,6 +111,7 @@ public class MemberService implements UserDetailsService { // 로그인을 위�
         Member member = memberRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("회원이 존재하지 않습니다."));
 
+        checkNotMe(member);
         member.setRole(role);
         return memberRepository.save(member);
     }
@@ -104,6 +122,10 @@ public class MemberService implements UserDetailsService { // 로그인을 위�
                 .orElseThrow(() -> new IllegalArgumentException("회원이 존재하지 않습니다."));
 
         checkNotMe(member); // [6주차 연습문제 1]
+
+        if (enrollmentRepository.existsByMember(member)) {
+            throw new IllegalArgumentException("신청 내역이 있는 회원은 삭제할 수 없습니다.");
+        }
 
         if (postRepository.existsByAuthor(member) || commentRepository.existsByAuthor(member)) {
             throw new IllegalArgumentException("작성한 글이나 댓글이 있는 회원은 삭제할 수 없습니다.");

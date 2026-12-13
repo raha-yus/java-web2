@@ -28,14 +28,28 @@ public class BoardController {
     public String list(
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(required = false) String keyword,
+            @RequestParam(defaultValue = "all") String type,
             Model model) {
 
-        Page<Post> posts = postService.findPage(keyword, page);
+        Page<Post> posts = postService.findPage(keyword, type, page);
 
         model.addAttribute("posts", posts.getContent());
         model.addAttribute("page", posts);
         model.addAttribute("keyword", keyword);
+        model.addAttribute("type", type);
 
+        return "board/list";
+    }
+
+    @GetMapping("/my")
+    public String myPosts(@RequestParam(defaultValue = "0") int page,
+                          Principal principal,
+                          Model model) {
+        Page<Post> posts = postService.findPageByAuthor(principal.getName(), page);
+        model.addAttribute("posts", posts.getContent());
+        model.addAttribute("page", posts);
+        model.addAttribute("pageUrl", "/board/my");
+        model.addAttribute("listTitle", "내가 쓴 글");
         return "board/list";
     }
 
@@ -65,7 +79,7 @@ public class BoardController {
     
     @GetMapping("/{id}") // 상세 : GET /board/3 (누구나)
     public String detail(@PathVariable Long id, Model model) {
-        Post post = postService.findById(id); // (연습문제를 했다면 read(id))
+        Post post = postService.read(id);
         model.addAttribute("post", post);
         model.addAttribute("comments", commentService.findByPost(post)); // ② 댓글 목록 전달
         return "board/detail";
@@ -104,7 +118,11 @@ public class BoardController {
 
     @PostMapping("/{id}/delete") // 삭제 처리
     public String delete(@PathVariable Long id) {
-        postService.delete(id);
+        try {
+            postService.delete(id);
+        } catch (IllegalArgumentException e) {
+            return "redirect:/board/" + id + "?deleteError";
+        }
         return "redirect:/board?deleted";
     }
 }

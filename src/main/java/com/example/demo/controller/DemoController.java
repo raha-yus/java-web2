@@ -21,10 +21,19 @@ public class DemoController {
         return "index"; // templates/index.html
     }
 
-    @GetMapping("/hello") // 전송 방식 GET
-    public String hello(Model model) {
-        model.addAttribute("data", " 반갑습니다."); // model 설정
-        return "hello"; // hello.html 연결
+    @GetMapping("/hello")
+    public String hello() {
+        return "redirect:/hello2";
+    }
+
+    @GetMapping("/hello2")
+    public String hello2(Model model) {
+        model.addAttribute("data1", "Java");
+        model.addAttribute("data2", "Spring Boot");
+        model.addAttribute("data3", "Thymeleaf");
+        model.addAttribute("data4", "MySQL");
+        model.addAttribute("data5", "웹 개발 실습");
+        return "hello2";
     }
 
     // 하단에 맵핑 이어서 추가

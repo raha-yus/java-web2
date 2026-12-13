@@ -1,19 +1,19 @@
 package com.example.demo.controller;
 
-import java.util.List;
 import java.net.URI;
-import java.util.Map;
+import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 
 import com.example.demo.model.domain.Member;
 import com.example.demo.model.dto.MemberForm;
@@ -29,27 +29,20 @@ public class AdminApiController {
     MemberService memberService;
 
     @GetMapping
-    public List<MemberResponse> getMembers() {
-        return memberService.findAll()
+    public List<MemberResponse> getMembers(
+            @RequestParam(required = false) String keyword) {
+        return memberService.search(keyword)
                 .stream()
                 .map(MemberResponse::from)
                 .toList();
     }
 
     @PostMapping
-    public ResponseEntity<?> create(@RequestBody MemberForm form) {
-        try {
-            Member saved = memberService.signup(form);
-
-            return ResponseEntity
-                    .created(URI.create("/api/admin/members/" + saved.getId()))
-                    .body(MemberResponse.from(saved));
-
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity
-                    .badRequest()
-                    .body(Map.of("error", e.getMessage()));
-        }
+    public ResponseEntity<MemberResponse> create(@RequestBody MemberForm form) {
+        Member saved = memberService.signup(form);
+        return ResponseEntity
+                .created(URI.create("/api/admin/members/" + saved.getId()))
+                .body(MemberResponse.from(saved));
     }
 
     @GetMapping("/{id}")
@@ -60,34 +53,17 @@ public class AdminApiController {
     }
 
     @PatchMapping("/{id}/role")
-    public ResponseEntity<?> changeRole(
+    public MemberResponse changeRole(
             @PathVariable Long id,
             @RequestBody RoleRequest request) {
-
-        try {
-            Member member = memberService.changeRole(id, request.role());
-
-            return ResponseEntity.ok(MemberResponse.from(member));
-
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity
-                    .badRequest()
-                    .body(Map.of("error", e.getMessage()));
-        }
+        return MemberResponse.from(memberService.changeRole(id, request.role()));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<?> delete(@PathVariable Long id) {
-
-        try {
+    public ResponseEntity<Void> delete(@PathVariable Long id) {
+        if (memberService.findById(id).isPresent()) {
             memberService.deleteMember(id);
-
-            return ResponseEntity.noContent().build();
-
-        } catch (IllegalArgumentException e) {
-            return ResponseEntity
-                    .badRequest()
-                    .body(Map.of("error", e.getMessage()));
         }
+        return ResponseEntity.noContent().build();
     }
 }

@@ -26,10 +26,13 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
             .authorizeHttpRequests(auth -> auth // 1. URL 접근 규칙 (인가)
-                .requestMatchers("/", "/hello", "/detailed_web.html", "/login", "/signup", "/error").permitAll()
+                .requestMatchers("/", "/hello", "/hello2", "/detailed_web.html",
+                        "/detailed_ai.html", "/detailed_security.html", "/detailed_game.html",
+                        "/login", "/signup", "/error").permitAll()
                 .requestMatchers("/css/**", "/js/**", "/images/**", "/fonts/**").permitAll()
                 .requestMatchers("/api/hello").permitAll()
                 .requestMatchers("/admin/**", "/api/admin/**").hasRole("ADMIN")
+                .requestMatchers("/testdb").hasAnyRole("ADMIN", "MANAGER")
                 .requestMatchers("/board", "/board/{id:\\d+}").permitAll()
                 .requestMatchers("/uploads/**").permitAll() // [11주차] 포스터 이미지 : 누구나 (올리기는 글쓰기라서 로그인)
                 .requestMatchers("/ws").permitAll()
@@ -44,6 +47,9 @@ public class SecurityConfig {
                 .logoutSuccessUrl("/login?logout")
                 .invalidateHttpSession(true)
                 .deleteCookies("JSESSIONID", "remember-me"))
+            .rememberMe(rememberMe -> rememberMe
+                .key("demo-remember-me-key")
+                .tokenValiditySeconds(7 * 24 * 60 * 60))
             .httpBasic(Customizer.withDefaults())
             .csrf(csrf -> csrf.ignoringRequestMatchers("/api/**"))
             .exceptionHandling(ex -> ex.defaultAuthenticationEntryPointFor(

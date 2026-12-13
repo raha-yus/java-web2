@@ -1,17 +1,23 @@
-<!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
 <head>
+    <meta charset="UTF-8">
     <title>데이터베이스 테스트</title>
 </head>
 <body>
-    <h1>User List</h1>
+    <h1>사용자 목록</h1>
     <table border="1">
-        <!-- th:each를 사용해 컨트롤러에서 보낸 users 리스트를 반복 처리 -->
-        <tr th:each="user : ${users}">
-            <!-- th:each를 사용해 컨트롤러에서 보낸 users 리스트를 반복 처리 -->
-            <td th:text="${user.id}"></td>
-            <td th:text="${user.name}"></td>
-        </tr>
+        <thead>
+            <tr><th>번호</th><th>이름</th><th>나이</th><th>성별</th></tr>
+        </thead>
+        <tbody>
+            <tr th:each="user : ${users}">
+                <td th:text="${user.id}"></td>
+                <td th:text="${user.name}"></td>
+                <td th:text="${user.age}"></td>
+                <td th:text="${user.gender}"></td>
+            </tr>
+        </tbody>
     </table>
 </body>
 </html>
