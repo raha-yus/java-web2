@@ -16,7 +16,7 @@ Spring Boot로 웹 애플리케이션을 만들며 주차별 수업 코드와 �
 
 ### 2주차 — 개발 환경 설정, Spring Boot 실행, URL 매핑
 
-- **실습 내용:** VS Code에 Java 및 Spring Boot 확장을 설치하고 Spring Initializr로 Maven 기반 Spring Boot 프로젝트를 생성한다. JAR 패키징과 Java 25를 선택하고, 프로젝트 구조와 pom.xml 의존성 설정을 살펴본 뒤 Spring Boot 앱을 내장 Tomcat의 8080 포트로 실행한다. 이후 Thymeleaf 템플릿과 MVC 컨트롤러를 연결해 URL에 따라 화면을 반환하고, Model에 담은 값을 화면에 출력한다. 마지막으로 README를 작성하고 GitHub에 commit/push하는 흐름도 다룬다.
+- **실습 내용:** VS Code에 Java 및 Spring Boot 확장을 설치하고 Spring Initializr로 Maven 기반 Spring Boot 프로젝트를 생성한다. JAR 패키징과 Java 25를 선택하고 프로젝트 구조와 pom.xml 의존성 설정을 살펴본 뒤 Spring Boot 앱을 내장 Tomcat의 8080 포트로 실행한다. 이후 Thymeleaf 템플릿과 MVC 컨트롤러를 연결해 URL에 따라 화면을 반환하고 Model에 담은 값을 화면에 출력한다. 마지막으로 README를 작성하고 GitHub에 commit/push하는 흐름도 다룬다.
 - **주요 파일**
 
   **추가한 파일**
@@ -33,7 +33,7 @@ Spring Boot로 웹 애플리케이션을 만들며 주차별 수업 코드와 �
   |---|---|
   | index.html | 기본 화면을 만들고 두 번째 Hello 페이지로 가는 /hello2 링크 추가 |
   | DemoController.java | /hello2 매핑에서 data1~data5를 Model에 담아 hello2 뷰로 전달 |
-  | pom.xml | 프로젝트 의존성을 설정. DB 미설정 상태에서 실행할 때는 자료 안내에 따라 JPA 의존성을 임시로 비활성화하고, DB 연동 실습에서는 다시 활성화 |
+  | pom.xml | 프로젝트 의존성을 설정. DB 미설정 상태에서 실행할 때는 자료 안내에 따라 JPA 의존성을 임시로 비활성화하고 DB 연동 실습에서는 다시 활성화 |
 
 - **연습 문제:** 기존 Hello 링크를 두 번째 Hello 페이지로 연결하고 URL 매핑을 /hello2로 통일한다. 컨트롤러에 hello2 메서드를 추가해 Model에 다섯 속성을 담고 hello2.html에서 속성 다섯 개를 모두 출력한다. 출력 값은 Java, Spring Boot, Thymeleaf, MySQL, 웹 개발 실습이다.
 - **연습문제 해결 방법:** 링크를 /hello.html로 지정했을 때 템플릿 파일로 연결되지 않아 404가 발생한다. templates 안의 HTML은 정적 파일 URL로 직접 접근하는 대신 컨트롤러를 거쳐야 하므로 링크를 /hello2로 바꾸고 DemoController에 @GetMapping("/hello2")를 추가한다. 메서드에서 뷰 이름 hello2를 반환하고 Model의 data1~data5를 채운 다음, hello2.html에서 각 값을 th:text로 출력해 화면과 매핑을 연결한다.
@@ -155,7 +155,7 @@ Spring Boot로 웹 애플리케이션을 만들며 주차별 수업 코드와 �
   | MemberService.java | 역할 변경·회원 삭제 규칙 |
   | index.html, application.properties | 관리자 메뉴 및 설정 보완 |
 
-- **연습 문제:** 관리자가 회원의 역할을 변경하고 회원을 삭제할 수 있게 하되, 현재 로그인한 관리자 본인은 자기 권한을 내리거나 삭제하지 못하게 한다.
+- **연습 문제:** 관리자가 회원의 역할을 변경하고 회원을 삭제할 수 있게 하되 현재 로그인한 관리자 본인은 자기 권한을 내리거나 삭제하지 못하게 한다.
 - **연습문제 해결 방법:** 관리자 메뉴를 숨겨도 URL 직접 호출은 가능하므로 SecurityConfig와 서비스에서 권한을 함께 검사한다. /admin/**와 /api/admin/**는 ADMIN만 /testdb는 ADMIN 또는 MANAGER만 접근 가능하다. MemberService의 checkNotMe로 자기 권한 변경·자기 삭제를 거부하고 게시글·댓글·신청 내역이 남은 회원 삭제도 거부한다. 확인 기준은 USER의 관리자 URL 접근 거부, ADMIN의 관리 기능 허용, 자기 자신에 대한 역할 변경·삭제 거부이다.
 
 ### 7주차 — 관리자 JSON API와 fetch
@@ -237,7 +237,7 @@ Spring Boot로 웹 애플리케이션을 만들며 주차별 수업 코드와 �
   | PostService.java, MemberService.java | 게시글 목록 및 회원 참조 처리 |
   | list.html, detail.html, board.css | 검색·페이징·댓글 화면 |
 
-- **연습 문제:** 105개 테스트 글로 페이지 이동을 확인하고 제목·내용 또는 작성자로 검색하며, 댓글을 등록·삭제한다.
+- **연습 문제:** 105개 테스트 글로 페이지 이동을 확인하고 제목·내용 또는 작성자로 검색하며 댓글을 등록·삭제한다.
 - **연습문제 해결 방법:** 다음 페이지에서 검색어가 사라지지 않도록 페이지 링크에 검색어와 검색 범위를 함께 전달한다. 현재 댓글 기능은 등록·삭제만 지원하며 수정 기능은 구현하지 않는다. CommentService에서 댓글 작성자 또는 ADMIN만 삭제하게 하고 댓글 내용은 1~500자로 제한한다. 게시글·회원 삭제 때 남은 댓글 참조도 확인한다.
 
 ### 11주차 — 모집글, 포스터 업로드, 신청 처리
