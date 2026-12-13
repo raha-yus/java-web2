@@ -22,18 +22,29 @@ Spring Boot로 웹 애플리케이션을 만들며 주차별 수업 코드와 �
 
 - **실습 내용:** 포트폴리오 메인 화면을 구성했습니다. 소개·기술·프로젝트 섹션과 내비게이션을 HTML로 배치하고, 테마 CSS·아이콘·이미지·JavaScript 정적 파일을 연결했습니다.
 - **주요 파일**
-  - **추가:** 3주차 detailed_web.html
-  - **추가:** bootstrap-icons.css, bootstrap.min.css, magnific-popup.css, templatemo-first-portfolio-style.css
-  - **추가:** bootstrap.min.js, click-scroll.js, custom.js, jquery.magnific-popup.min.js, jquery.min.js, jquery.sticky.js, magnific-popup-options.js
-  - **추가:** bootstrap-icons.woff, bootstrap-icons.woff2
-  - **추가 이미지:** aerial-view-man-using-computer-laptop-wooden-table.jpg, couple-working-from-home-together-sofa.jpg, handshake-man-woman-after-signing-business-contract-closeup.jpg, happy-bearded-young-man.jpg, portrait-happy-excited-man-holding-laptop-computer.png, profile.png, white-desk-work-study-aesthetics.jpg
-  - **추가 이미지:** nikhil-KO4io-eCAXA-unsplash.jpg, the-5th-IQYR7N67dhM-unsplash.jpg, true-agency-9Bjog5FZ-oc-unsplash.jpg
-  - **추가 로고:** cachet.svg, guitar-center.svg, profil-rejser.svg, shopify.svg, tokico.svg
-  - **추가:** index copy.html
-  - **수정:** index.html — Thymeleaf가 메인 화면을 렌더링하도록 정리
-  - **수정:** pom.xml — 웹 화면 구현에 필요한 의존성 반영
+
+  **추가한 파일**
+
+  | 종류 | 파일 이름 |
+  |---|---|
+  | HTML | `3주차 detailed_web.html`, `index copy.html` |
+  | CSS | `bootstrap-icons.css`, `bootstrap.min.css`, `magnific-popup.css`, `templatemo-first-portfolio-style.css` |
+  | JavaScript | `bootstrap.min.js`, `click-scroll.js`, `custom.js`, `jquery.magnific-popup.min.js`, `jquery.min.js`, `jquery.sticky.js`, `magnific-popup-options.js` |
+  | 폰트 | `bootstrap-icons.woff`, `bootstrap-icons.woff2` |
+  | 이미지 | `aerial-view-man-using-computer-laptop-wooden-table.jpg`, `couple-working-from-home-together-sofa.jpg`, `handshake-man-woman-after-signing-business-contract-closeup.jpg` |
+  | 이미지 | `happy-bearded-young-man.jpg`, `portrait-happy-excited-man-holding-laptop-computer.png`, `profile.png`, `white-desk-work-study-aesthetics.jpg` |
+  | 프로젝트 이미지 | `nikhil-KO4io-eCAXA-unsplash.jpg`, `the-5th-IQYR7N67dhM-unsplash.jpg`, `true-agency-9Bjog5FZ-oc-unsplash.jpg` |
+  | 로고 | `cachet.svg`, `guitar-center.svg`, `profil-rejser.svg`, `shopify.svg`, `tokico.svg` |
+
+  **수정한 파일**
+
+  | 파일 이름 | 변경 내용 |
+  |---|---|
+  | `index.html` | Thymeleaf 메인 화면 구성 |
+  | `pom.xml` | 웹 화면 구현 의존성 반영 |
+
 - **연습 문제:** 메인 페이지의 프로젝트 카드를 누르면 각 프로젝트 설명 페이지로 이동하게 구성합니다.
-- **연습문제 해결 중 겪은 문제와 해결 방법:** 화면에서 정적 리소스를 찾지 못하는 문제가 생기면 파일의 실제 위치와 HTML의 참조 경로를 맞춥니다. 후속 보완에서는 상세 페이지 경로를 detailed_web.html로 정리하고 detailed_ai.html, detailed_game.html, detailed_security.html을 추가했습니다.
+- **연습문제 해결 중 겪은 문제와 해결 방법:** 화면에서 정적 리소스를 찾지 못하는 문제가 생기면 파일의 실제 위치와 HTML의 참조 경로를 맞춥니다. 후속 보완에서는 상세 페이지를 `detailed_web.html`로 정리하고 `detailed_ai.html`, `detailed_game.html`, `detailed_security.html`을 추가했습니다.
 
 ### 4주차 — Spring MVC, 계층 분리, JPA 조회
 
