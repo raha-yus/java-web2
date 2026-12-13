@@ -167,7 +167,7 @@ Spring Boot로 웹 애플리케이션을 만들며 주차별 수업 코드와 �
 - **주요 파일**
   - **추가:** 13주차_동시성테스트.sql — 실험용 사용자·모집글 및 결과 확인 쿼리
   - **추가:** EnrollmentApiController.java — 신청 API
-  - **추가:** static/rush.html, rush.js — 여러 계정의 동시 요청 실행
+  - **추가:** rush.html, rush.js — 여러 계정의 동시 요청 실행
   - **수정:** Enrollment.java — 중복 신청 방지 제약
   - **수정:** PostRepository.java — PESSIMISTIC_WRITE 잠금 조회
   - **수정:** EnrollmentService.java — 트랜잭션, 정원 검사, 신청 저장
