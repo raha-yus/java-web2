@@ -65,7 +65,6 @@ Spring Boot로 웹 애플리케이션을 만들며 주차별 수업 코드와 �
 
   | 파일 이름 | 변경 내용 |
   |---|---|
-  | DemoController.java | 초기 컨트롤러를 controller 패키지로 이동해 계층 구조 정리 |
   | application.properties | MySQL 및 JPA 설정 |
   | pom.xml | 데이터베이스/JPA 의존성 조정 |
 
